@@ -18,9 +18,12 @@ const Hero = () => {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center overflow-hidden section-padding"
+    >
       {/* Background Image with Overlay */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
@@ -32,40 +35,38 @@ const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <div className="text-white animate-fade-in-up">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold leading-tight mb-6">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold leading-tight mb-6 mt-16 lg:mt-0">
               Transforme sua
               <span className="text-gradient block">Beleza</span>
             </h1>
-            
+
             <p className="text-xl md:text-2xl mb-8 text-white/90 leading-relaxed">
-              Desperte sua melhor versão com tratamentos estéticos avançados e 
-              profissionais especializados na Clínica RV.
+              Desperte sua melhor versão com tratamentos estéticos avançados na
+              Clínica RV.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button 
+              <Button
                 onClick={() => scrollToSection("#contact")}
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:scale-105 transition-all duration-300"
               >
                 Agende sua Consulta
               </Button>
-              <Button 
-                variant="outline"
-                onClick={() => scrollToSection("#services")}
-                size="lg"
-                className="border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300"
-              >
-                Conheça os Serviços
-              </Button>
             </div>
 
             {/* Trust Indicators */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {stats.map((stat, index) => (
-                <div key={index} className="text-center animate-fade-in" style={{ animationDelay: `${index * 0.2}s` }}>
+                <div
+                  key={index}
+                  className="text-center animate-fade-in"
+                  style={{ animationDelay: `${index * 0.2}s` }}
+                >
                   <stat.icon className="h-8 w-8 mx-auto mb-2 text-white/80" />
-                  <div className="text-2xl font-bold text-white">{stat.value}</div>
+                  <div className="text-2xl font-bold text-white">
+                    {stat.value}
+                  </div>
                   <div className="text-sm text-white/70">{stat.label}</div>
                 </div>
               ))}

@@ -28,9 +28,15 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <img src={logo} alt="Clínica RV" className="h-12 w-12 object-contain rounded-lg" />
+            <img
+              src={logo}
+              alt="Clínica RV"
+              className="h-12 w-12 object-contain rounded-lg"
+            />
             <div>
-              <h1 className="text-xl font-playfair font-semibold text-primary">Clínica RV</h1>
+              <h1 className="text-xl font-playfair font-semibold text-primary">
+                Clínica RV
+              </h1>
               <p className="text-xs text-muted-foreground">Estética Avançada</p>
             </div>
           </div>
@@ -52,9 +58,9 @@ const Header = () => {
           <div className="hidden lg:flex items-center space-x-4">
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <Phone className="h-4 w-4" />
-              <span>(11) 9999-9999</span>
+              <span>(92) 9604-0622</span>
             </div>
-            <Button 
+            <Button
               onClick={() => scrollToSection("#contact")}
               className="btn-premium"
             >
@@ -67,7 +73,11 @@ const Header = () => {
             className="md:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
 
@@ -87,9 +97,9 @@ const Header = () => {
               <div className="pt-4 border-t border-border/10">
                 <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-3">
                   <Phone className="h-4 w-4" />
-                  <span>(11) 9999-9999</span>
+                  <span>(92) 9604-0622</span>
                 </div>
-                <Button 
+                <Button
                   onClick={() => scrollToSection("#contact")}
                   className="w-full btn-premium"
                 >

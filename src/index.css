@@ -2,7 +2,143 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Clínica RV Design System - Sophisticated aesthetic clinic branding */
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-Bold.eot");
+  src: local("IvyOra Display Bold"), local("IvyOraDisplay-Bold"),
+    url("IvyOraDisplay-Bold.eot?#iefix") format("embedded-opentype"),
+    url("IvyOraDisplay-Bold.woff2") format("woff2"),
+    url("IvyOraDisplay-Bold.woff") format("woff"),
+    url("IvyOraDisplay-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-Light.eot");
+  src: local("IvyOra Display Light"), local("IvyOraDisplay-Light"),
+    url("./fonts/IvyOraDisplay-Light.eot?#iefix") format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-Light.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-Light.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-BoldItalic.eot");
+  src: local("./fonts/IvyOra Display Bold Italic"),
+    local("IvyOraDisplay-BoldItalic"),
+    url("./fonts/IvyOraDisplay-BoldItalic.eot?#iefix")
+      format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-BoldItalic.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-BoldItalic.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-BoldItalic.ttf") format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-MediumItalic.eot");
+  src: local("IvyOra Display Medium Italic"),
+    local("IvyOraDisplay-MediumItalic"),
+    url("./fonts/IvyOraDisplay-MediumItalic.eot?#iefix")
+      format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-MediumItalic.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-MediumItalic.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-LightItalic.eot");
+  src: local("IvyOra Display Light Italic"), local("IvyOraDisplay-LightItalic"),
+    url("./fonts/IvyOraDisplay-LightItalic.eot?#iefix")
+      format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-LightItalic.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-LightItalic.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-Medium.eot");
+  src: local("IvyOra Display Medium"), local("IvyOraDisplay-Medium"),
+    url("./fonts/IvyOraDisplay-Medium.eot?#iefix") format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-Medium.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-Medium.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-Regular.eot");
+  src: local("IvyOra Display Regular"), local("IvyOraDisplay-Regular"),
+    url("./fonts/IvyOraDisplay-Regular.eot?#iefix") format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-Regular.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-Regular.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-Thin.eot");
+  src: local("IvyOra Display Thin"), local("IvyOraDisplay-Thin"),
+    url("./fonts/IvyOraDisplay-Thin.eot?#iefix") format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-Thin.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-Thin.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-RegularItalic.eot");
+  src: local("IvyOra Display Regular Italic"),
+    local("IvyOraDisplay-RegularItalic"),
+    url("./fonts/IvyOraDisplay-RegularItalic.eot?#iefix")
+      format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-RegularItalic.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-RegularItalic.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-RegularItalic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IvyOra Display";
+  src: url("./fonts/IvyOraDisplay-ThinItalic.eot");
+  src: local("IvyOra Display Thin Italic"), local("IvyOraDisplay-ThinItalic"),
+    url("./fonts/IvyOraDisplay-ThinItalic.eot?#iefix")
+      format("embedded-opentype"),
+    url("./fonts/IvyOraDisplay-ThinItalic.woff2") format("woff2"),
+    url("./fonts/IvyOraDisplay-ThinItalic.woff") format("woff"),
+    url("./fonts/IvyOraDisplay-ThinItalic.ttf") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
 
 @layer base {
   :root {
@@ -10,46 +146,58 @@
     --brand-primary: 16 48% 35%; /* #8C4835 - Sophisticated terracotta */
     --brand-secondary: 88 15% 58%; /* #99A38E - Sage green */
     --brand-accent: 30 25% 88%; /* #E6E1DD - Warm neutral */
-    
+
     /* Gradient definitions for hero and premium sections */
-    --gradient-primary: linear-gradient(135deg, hsl(30 40% 75%), hsl(30 30% 62%)); /* Golden gradient */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-primary)) 0%, hsl(var(--brand-primary) / 0.8) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--brand-accent)) 0%, hsl(var(--background)) 100%);
-    
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(30 40% 75%),
+      hsl(30 30% 62%)
+    ); /* Golden gradient */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--brand-primary)) 0%,
+      hsl(var(--brand-primary) / 0.8) 100%
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      hsl(var(--brand-accent)) 0%,
+      hsl(var(--background)) 100%
+    );
+
     /* Shadows for depth and elegance */
     --shadow-soft: 0 4px 20px hsl(var(--brand-primary) / 0.1);
     --shadow-elegant: 0 8px 32px hsl(var(--brand-primary) / 0.15);
     --shadow-glow: 0 0 40px hsl(30 40% 75% / 0.3);
-    
+
     /* Refined color palette for UI */
     --background: 0 0% 100%;
     --foreground: var(--brand-primary);
-    
+
     --card: 0 0% 100%;
     --card-foreground: var(--brand-primary);
-    
+
     --popover: 0 0% 100%;
     --popover-foreground: var(--brand-primary);
-    
+
     --primary: var(--brand-primary);
     --primary-foreground: 0 0% 100%;
-    
+
     --secondary: var(--brand-accent);
     --secondary-foreground: var(--brand-primary);
-    
+
     --muted: var(--brand-accent);
     --muted-foreground: 30 8% 45%;
-    
+
     --accent: var(--brand-secondary);
     --accent-foreground: var(--brand-primary);
-    
+
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    
+
     --border: 30 15% 90%;
     --input: 30 15% 90%;
     --ring: var(--brand-primary);
-    
+
     --radius: 12px;
 
     --sidebar-background: 0 0% 98%;
@@ -73,28 +221,28 @@
     /* Dark mode with sophisticated warm tones */
     --background: 16 25% 8%;
     --foreground: 30 25% 88%;
-    
+
     --card: 16 25% 10%;
     --card-foreground: 30 25% 88%;
-    
+
     --popover: 16 25% 10%;
     --popover-foreground: 30 25% 88%;
-    
+
     --primary: 30 40% 75%;
     --primary-foreground: 16 25% 8%;
-    
+
     --secondary: 16 15% 15%;
     --secondary-foreground: 30 25% 88%;
-    
+
     --muted: 16 15% 15%;
     --muted-foreground: 30 15% 65%;
-    
+
     --accent: 88 12% 25%;
     --accent-foreground: 30 25% 88%;
-    
+
     --destructive: 0 62% 45%;
     --destructive-foreground: 30 25% 88%;
-    
+
     --border: 16 15% 18%;
     --input: 16 15% 18%;
     --ring: 30 40% 75%;
@@ -108,11 +256,16 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: "IvyOra Display", sans-serif;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "IvyOra Display", serif;
     font-weight: 600;
   }
 }
@@ -122,30 +275,30 @@
   .hero-gradient {
     background: var(--gradient-hero);
   }
-  
+
   .text-gradient {
     background: var(--gradient-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   .card-elegant {
     @apply bg-card rounded-2xl p-8 shadow-lg border border-border/50;
     box-shadow: var(--shadow-elegant);
   }
-  
+
   .btn-premium {
     @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium;
     @apply hover:scale-105 transition-all duration-300;
     box-shadow: var(--shadow-soft);
   }
-  
+
   .btn-outline-premium {
     @apply border-2 border-primary text-primary px-8 py-4 rounded-full font-medium;
     @apply hover:bg-primary hover:text-primary-foreground transition-all duration-300;
   }
-  
+
   .section-padding {
     @apply py-20 px-4 md:px-8;
   }
