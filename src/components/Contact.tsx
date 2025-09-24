@@ -85,7 +85,7 @@ const Contact = () => {
       id="contact"
       className="section-padding bg-gradient-to-b from-background to-muted/30"
     >
-      <div className="container mx-auto">
+      <div className="container px-4 mx-auto">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">

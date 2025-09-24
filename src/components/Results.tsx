@@ -14,7 +14,7 @@ const Results = () => {
       treatment: "Harmonização Facial",
       rating: 5,
       text: "Resultado incrível! A equipe da Clínica RV é extremamente profissional e cuidadosa. Me sinto muito mais confiante após o tratamento.",
-      location: "São Paulo, SP"
+      location: "São Paulo, SP",
     },
     {
       name: "Ana Costa",
@@ -22,7 +22,7 @@ const Results = () => {
       treatment: "Rejuvenescimento Facial",
       rating: 5,
       text: "Superou todas as minhas expectativas. O atendimento é personalizado e os resultados são naturais. Recomendo de olhos fechados!",
-      location: "Rio de Janeiro, RJ"
+      location: "Rio de Janeiro, RJ",
     },
     {
       name: "Juliana Santos",
@@ -30,7 +30,7 @@ const Results = () => {
       treatment: "Depilação a Laser",
       rating: 5,
       text: "Processo totalmente indolor e resultados fantásticos. A pele ficou lisinha e sem irritações. Valeu cada centavo investido!",
-      location: "Belo Horizonte, MG"
+      location: "Belo Horizonte, MG",
     },
     {
       name: "Carla Mendes",
@@ -38,8 +38,8 @@ const Results = () => {
       treatment: "Tratamento Corporal",
       rating: 5,
       text: "Eliminei a celulite e reduzi medidas sem cirurgia. O acompanhamento é excepcional e os profissionais são muito atenciosos.",
-      location: "Brasília, DF"
-    }
+      location: "Brasília, DF",
+    },
   ];
 
   const nextTestimonial = () => {
@@ -47,7 +47,9 @@ const Results = () => {
   };
 
   const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentTestimonial(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
   };
 
   const scrollToContact = () => {
@@ -58,16 +60,19 @@ const Results = () => {
   };
 
   return (
-    <section id="results" className="section-padding bg-gradient-to-b from-muted/20 to-background">
-      <div className="container mx-auto">
+    <section
+      id="results"
+      className="section-padding bg-gradient-to-b from-muted/20 to-background"
+    >
+      <div className="container px-4 mx-auto">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">
             Resultados que Transformam
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Veja como nossos tratamentos têm transformado a vida de nossos pacientes, 
-            proporcionando autoestima renovada e resultados naturais.
+            Veja como nossos tratamentos têm transformado a vida de nossos
+            pacientes, proporcionando autoestima renovada e resultados naturais.
           </p>
         </div>
 
@@ -75,9 +80,9 @@ const Results = () => {
           {/* Results Showcase */}
           <div className="animate-fade-in">
             <div className="relative rounded-2xl overflow-hidden">
-              <img 
-                src={resultsImage} 
-                alt="Resultados dos tratamentos" 
+              <img
+                src={resultsImage}
+                alt="Resultados dos tratamentos"
                 className="w-full h-[400px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -87,7 +92,8 @@ const Results = () => {
                     Transformações Reais
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Nossos pacientes experimentam resultados visíveis e duradouros
+                    Nossos pacientes experimentam resultados visíveis e
+                    duradouros
                   </p>
                 </div>
               </div>
@@ -98,20 +104,36 @@ const Results = () => {
           <div className="space-y-8 animate-slide-in-right">
             <div className="grid grid-cols-2 gap-6">
               <Card className="text-center p-6 card-elegant">
-                <div className="text-3xl font-playfair font-bold text-primary mb-2">98%</div>
-                <div className="text-sm text-muted-foreground">Satisfação dos Pacientes</div>
+                <div className="text-3xl font-playfair font-bold text-primary mb-2">
+                  98%
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Satisfação dos Pacientes
+                </div>
               </Card>
               <Card className="text-center p-6 card-elegant">
-                <div className="text-3xl font-playfair font-bold text-primary mb-2">2000+</div>
-                <div className="text-sm text-muted-foreground">Tratamentos Realizados</div>
+                <div className="text-3xl font-playfair font-bold text-primary mb-2">
+                  2000+
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Tratamentos Realizados
+                </div>
               </Card>
               <Card className="text-center p-6 card-elegant">
-                <div className="text-3xl font-playfair font-bold text-primary mb-2">95%</div>
-                <div className="text-sm text-muted-foreground">Retorno dos Clientes</div>
+                <div className="text-3xl font-playfair font-bold text-primary mb-2">
+                  95%
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Retorno dos Clientes
+                </div>
               </Card>
               <Card className="text-center p-6 card-elegant">
-                <div className="text-3xl font-playfair font-bold text-primary mb-2">15</div>
-                <div className="text-sm text-muted-foreground">Anos de Experiência</div>
+                <div className="text-3xl font-playfair font-bold text-primary mb-2">
+                  15
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Anos de Experiência
+                </div>
               </Card>
             </div>
 
@@ -122,15 +144,21 @@ const Results = () => {
               <ul className="space-y-3">
                 <li className="flex items-center">
                   <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                  <span className="text-foreground">Acompanhamento pós-tratamento</span>
+                  <span className="text-foreground">
+                    Acompanhamento pós-tratamento
+                  </span>
                 </li>
                 <li className="flex items-center">
                   <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                  <span className="text-foreground">Resultados progressivos e naturais</span>
+                  <span className="text-foreground">
+                    Resultados progressivos e naturais
+                  </span>
                 </li>
                 <li className="flex items-center">
                   <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                  <span className="text-foreground">Suporte profissional contínuo</span>
+                  <span className="text-foreground">
+                    Suporte profissional contínuo
+                  </span>
                 </li>
               </ul>
             </div>
@@ -148,23 +176,30 @@ const Results = () => {
               <div className="flex justify-center mb-4">
                 <Quote className="h-8 w-8 text-primary" />
               </div>
-              
+
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed italic">
                 "{testimonials[currentTestimonial].text}"
               </p>
 
               <div className="flex justify-center mb-4">
-                {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 text-yellow-500 fill-current" />
-                ))}
+                {[...Array(testimonials[currentTestimonial].rating)].map(
+                  (_, i) => (
+                    <Star
+                      key={i}
+                      className="h-5 w-5 text-yellow-500 fill-current"
+                    />
+                  )
+                )}
               </div>
 
               <div className="text-center">
                 <h4 className="font-semibold text-primary">
-                  {testimonials[currentTestimonial].name}, {testimonials[currentTestimonial].age} anos
+                  {testimonials[currentTestimonial].name},{" "}
+                  {testimonials[currentTestimonial].age} anos
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  {testimonials[currentTestimonial].treatment} • {testimonials[currentTestimonial].location}
+                  {testimonials[currentTestimonial].treatment} •{" "}
+                  {testimonials[currentTestimonial].location}
                 </p>
               </div>
             </Card>
@@ -179,14 +214,16 @@ const Results = () => {
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              
+
               <div className="flex space-x-2">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentTestimonial(index)}
                     className={`w-3 h-3 rounded-full transition-colors ${
-                      index === currentTestimonial ? 'bg-primary' : 'bg-muted-foreground/30'
+                      index === currentTestimonial
+                        ? "bg-primary"
+                        : "bg-muted-foreground/30"
                     }`}
                   />
                 ))}
@@ -204,11 +241,7 @@ const Results = () => {
           </div>
 
           <div className="text-center mt-8">
-            <Button 
-              onClick={scrollToContact}
-              size="lg"
-              className="btn-premium"
-            >
+            <Button onClick={scrollToContact} size="lg" className="btn-premium">
               Quero Meus Resultados
             </Button>
           </div>

@@ -60,7 +60,7 @@ const Services = () => {
 
   return (
     <section id="services" className="section-padding bg-background">
-      <div className="container mx-auto">
+      <div className="container px-4 mx-auto">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
