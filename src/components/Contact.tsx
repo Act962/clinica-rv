@@ -19,29 +19,79 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const formData = z.object({
+  name: z.string(),
+  phone: z.string(),
+  email: z.email(),
+  service: z
+    .enum([
+      "Harmonização Facial",
+      "Harmonização Íntima Feminina",
+      "Harmonização Íntima Masculina",
+      "Harmonização Glútea",
+      "SPA",
+      "Coworking",
+    ])
+    .optional(),
+  message: z.string().optional(),
+});
+
+type FormData = z.infer<typeof formData>;
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    service: "",
-    message: "",
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(formData),
   });
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Here you would typically send the form data to your backend
-    toast({
-      title: "Mensagem enviada!",
-      description: "Entraremos em contato em breve para agendar sua consulta.",
-    });
-    setFormData({ name: "", phone: "", email: "", service: "", message: "" });
-  };
+  const onSubmit = async (data: FormData) => {
+    try {
+      setIsLoading(true);
+      const bodyObject = {
+        name: data.name,
+        contato: data.phone,
+        email: data.email,
+        crmId: "1758747466519x808625122248228900",
+        companyId: "1754922884097x815442360140824600",
+        statusCrmId: "1758747467005x767616725312570100",
+      };
+      const response = await fetch(
+        "https://nasago.bubbleapps.io/api/1.1/wf/create_lead",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(bodyObject),
+        }
+      );
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+      if (response.ok) {
+        toast({
+          title: "Sucesso",
+          description:
+            "Entraremos em contato em breve para agendar sua consulta.",
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      toast({
+        title: "Error",
+        description: "Algo deu errado! Tenta mais tarde novamente.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const contactInfo = [
@@ -105,35 +155,35 @@ const Contact = () => {
                 Solicite um Orçamento
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="text-sm font-medium text-foreground mb-2 block">
                       Nome Completo *
                     </label>
                     <Input
-                      value={formData.name}
-                      onChange={(e) =>
-                        handleInputChange("name", e.target.value)
-                      }
+                      {...register("name")}
                       placeholder="Seu nome completo"
                       required
                       className="rounded-xl"
                     />
+                    {errors.name?.message && (
+                      <span> {errors.name.message} </span>
+                    )}
                   </div>
                   <div>
                     <label className="text-sm font-medium text-foreground mb-2 block">
                       Telefone *
                     </label>
                     <Input
-                      value={formData.phone}
-                      onChange={(e) =>
-                        handleInputChange("phone", e.target.value)
-                      }
+                      {...register("phone")}
                       placeholder="(11) 99999-9999"
                       required
                       className="rounded-xl"
                     />
+                    {errors.phone?.message && (
+                      <span> {errors.phone.message} </span>
+                    )}
                   </div>
                 </div>
 
@@ -143,39 +193,50 @@ const Contact = () => {
                   </label>
                   <Input
                     type="email"
-                    value={formData.email}
-                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    {...register("email")}
                     placeholder="seu@email.com"
                     required
                     className="rounded-xl"
                   />
+                  {errors.email?.message && (
+                    <span> {errors.email.message} </span>
+                  )}
                 </div>
 
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
                     Serviço de Interesse
                   </label>
-                  <Select
-                    value={formData.service}
-                    onValueChange={(value) =>
-                      handleInputChange("service", value)
-                    }
-                  >
-                    <SelectTrigger className="rounded-xl">
-                      <SelectValue placeholder="Selecione um serviço" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {services.map((service) => (
-                        <SelectItem
-                          key={service}
-                          value={service}
-                          className="hover:!text-white cursor-pointer"
-                        >
-                          {service}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Controller
+                    name="service"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <SelectTrigger className="rounded-xl">
+                          <SelectValue placeholder="Selecione um serviço" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {services.map((service) => (
+                            <SelectItem
+                              key={service}
+                              value={service}
+                              className="hover:!text-white cursor-pointer"
+                            >
+                              {service}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
+                  {errors.service?.message && (
+                    <span className="text-red-500 text-sm">
+                      {errors.service.message}
+                    </span>
+                  )}
                 </div>
 
                 <div>
@@ -183,18 +244,23 @@ const Contact = () => {
                     Mensagem
                   </label>
                   <Textarea
-                    value={formData.message}
-                    onChange={(e) =>
-                      handleInputChange("message", e.target.value)
-                    }
+                    {...register("message")}
                     placeholder="Conte-nos mais sobre suas necessidades..."
                     rows={4}
                     className="rounded-xl"
                   />
+                  {errors.message?.message && (
+                    <span> {errors.message.message} </span>
+                  )}
                 </div>
 
-                <Button type="submit" size="lg" className="w-full">
-                  Enviar Solicitação
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Enviando..." : "Enviar Solicitação"}
                 </Button>
               </form>
             </Card>
